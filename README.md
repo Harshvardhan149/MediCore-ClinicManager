@@ -39,22 +39,22 @@ Developed with precision, this system empowers **Admins, Staff, and Doctors** to
 Here’s a quick visual tour of the system:
 
 #### 🏠 Home Page
-![Home Page](Snap\home.png)
+![Home Page](Snap/home.png)
 
 #### ✨ Features Page
-![Features Page](Snap\features.png)
+![Features Page](Snap/features.png)
 
 #### 💡 Benefits Page
-![Benefits Page](Snap\benefits.png)
+![Benefits Page](Snap/benefits.png)
 
 #### 📞 Contact Page
-![Contact Page](Snap\contact.png)
+![Contact Page](Snap/contact.png)
 
 #### ℹ About Page
-![About Page](Snap\about.png)
+![About Page](Snap/about.png)
 
 #### 🔑 Login Page
-![Login Page](Snap\login.png)
+![Login Page](Snap/login.png)
 
 > *Crafted for speed, clarity, and a premium user experience.*
 
