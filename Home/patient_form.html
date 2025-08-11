@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Registration – Primary Health Centre</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .site-header {
+            background-color: #0077cc;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            font-size: 2.5rem;
+        }
+
+        .subheading {
+            font-size: 1rem;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #003f6b;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Form Section */
+        .form-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #0077cc;
+        }
+
+        .form-intro {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            color: #444;
+        }
+
+        .registration-form {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-fieldset {
+            margin-bottom: 25px;
+            border: 1px solid #d0dce7;
+            border-radius: 6px;
+            padding: 20px;
+        }
+
+        .form-fieldset legend {
+            font-weight: bold;
+            color: #004c99;
+            padding: 0 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="datetime-local"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #b6c2cd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-submit {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-submit input[type="submit"],
+        .form-submit a {
+            background-color: #0077cc;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-submit input[type="submit"]:hover {
+            background-color: #005fa3;
+        }
+
+        .form-submit a {
+            background-color: #777;
+        }
+
+        .form-submit a:hover {
+            background-color: #555;
+        }
+
+        @media screen and (max-width: 600px) {
+            .site-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .form-fieldset {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="form-section">
+        <div class="container">
+            <h2>Patient Registration Form</h2>
+            <p class="form-intro">Please complete the form below. Fields marked with * are mandatory.</p>
+
+            <form method="POST" action="patient_registration.php" class="registration-form">
+                <!-- Section 1: Patient Information -->
+                <fieldset class="form-fieldset">
+                    <legend>1. Patient Information</legend>
+                    <label for="full_name">Full Name: *</label>
+                    <input type="text" name="full_name" id="full_name" required>
+
+                    <label for="address">Address: *</label>
+                    <textarea name="address" id="address" required></textarea>
+
+                    <label for="contact_number">Contact Number: *</label>
+                    <input type="tel" name="contact_number" id="contact_number" required>
+
+                    <label for="email">Email: *</label>
+                    <input type="email" name="email" id="email" required>
+
+                    <label for="date_of_birth">Date of Birth: *</label>
+                    <input type="date" name="date_of_birth" id="date_of_birth" required>
+                </fieldset>
+
+                <!-- Section 2: Health Information -->
+                <fieldset class="form-fieldset">
+                    <legend>2. Health Information</legend>
+                    <label for="blood_group">Blood Group:</label>
+                    <input type="text" name="blood_group" id="blood_group">
+
+                    <label for="allergies">Known Allergies:</label>
+                    <textarea name="allergies" id="allergies"></textarea>
+
+                    <label for="existing_conditions">Existing Conditions:</label>
+                    <textarea name="existing_conditions" id="existing_conditions"></textarea>
+
+                    <label for="current_medication">Current Medication:</label>
+                    <textarea name="current_medication" id="current_medication"></textarea>
+                </fieldset>
+
+                <!-- Section 3: Patient Type -->
+                <fieldset class="form-fieldset">
+                    <legend>3. Patient Type</legend>
+                    <label for="patient_type">Select Patient Type: *</label>
+                    <select name="patient_type" id="patient_type" required>
+                        <option value="New">New</option>
+                        <option value="Returning">Returning</option>
+                    </select>
+                </fieldset>
+
+                <!-- Section 4: Patient Visit -->
+                <fieldset class="form-fieldset">
+                    <legend>4. Patient Visit</legend>
+                    <label for="visit_reason">Reason for Visit:</label>
+                    <textarea name="visit_reason" id="visit_reason"></textarea>
+
+                    <label for="visit_date">Visit Date:</label>
+                    <input type="datetime-local" name="visit_date" id="visit_date">
+                </fieldset>
+
+                <!-- Section 5: Insurance -->
+                <fieldset class="form-fieldset">
+                    <legend>5. Insurance</legend>
+                    <label for="employer">Employer:</label>
+                    <input type="text" name="employer" id="employer">
+
+                    <label for="insurance_provider">Insurance Provider:</label>
+                    <input type="text" name="insurance_provider" id="insurance_provider">
+
+                    <label for="insurance_policy_number">Insurance Policy Number:</label>
+                    <input type="text" name="insurance_policy_number" id="insurance_policy_number">
+                </fieldset>
+
+                <div class="form-submit">
+                    <a href="index.php">Cancel</a>
+                    <input type="submit" value="Register">
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
